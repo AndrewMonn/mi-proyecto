@@ -1,0 +1,92 @@
+.form-container {
+  padding: 20px;
+  max-width: 500px;
+  margin: 24px auto;
+}
+
+.form-container h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ion-text-color);
+  margin: 0 0 4px;
+}
+
+.form-subtitle {
+  color: var(--ion-color-step-250);
+  font-size: 0.9rem;
+  margin: 0 0 24px;
+}
+
+.form-item {
+  --border-radius: 16px;
+  --background: #ffffff;
+  --border-color: var(--ion-color-step-100);
+  --highlight-color-focused: var(--ion-color-primary);
+  margin-bottom: 6px;
+  border: 1px solid var(--ion-color-step-100);
+  border-radius: 16px;
+}
+
+.form-item.ion-focused {
+  border-color: var(--ion-color-primary);
+}
+
+.form-item ion-label {
+  --color: var(--ion-color-step-250);
+}
+
+.form-item ion-input,
+.form-item ion-textarea {
+  --color: #000000;
+  --placeholder-color: var(--ion-color-step-250);
+}
+
+.dark .form-item {
+  --background: #1E293B;
+}
+
+.dark .form-item ion-label {
+  --color: var(--ion-color-step-300);
+}
+
+.dark .form-item ion-input,
+.dark .form-item ion-textarea {
+  --color: #E2E8F0;
+  --placeholder-color: var(--ion-color-step-200);
+}
+
+.error-msg {
+  display: block;
+  font-size: 0.75rem;
+  padding: 2px 0 12px 18px;
+  font-weight: 500;
+}
+
+.alert {
+  display: block;
+  font-size: 0.85rem;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+}
+
+.alert-success {
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  color: var(--ion-color-primary-shade);
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.2);
+}
+
+.alert-error {
+  background: rgba(185, 28, 28, 0.08);
+  color: #991B1B;
+  border: 1px solid rgba(185, 28, 28, 0.15);
+}
+
+.submit-btn {
+  margin-top: 24px;
+  --border-radius: 24px;
+  font-weight: 600;
+  min-height: 48px;
+}

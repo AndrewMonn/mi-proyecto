@@ -1,0 +1,65 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Contacto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <h2>Escríbeme</h2>
+    <p class="form-subtitle">Déjame tu mensaje y te responderé lo antes posible.</p>
+
+    @if (successMessage) {
+      <div class="alert alert-success">{{ successMessage }}</div>
+    }
+
+    @if (errorMessage) {
+      <div class="alert alert-error">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="contactForm" (ngSubmit)="sendEmail()">
+      <ion-item class="form-item" fill="outline">
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input formControlName="from_name" type="text"></ion-input>
+      </ion-item>
+      @if (submitted && f['from_name'].errors?.['required']) {
+        <ion-note color="danger" class="error-msg">El nombre es obligatorio.</ion-note>
+      }
+      @if (submitted && f['from_name'].errors?.['minlength']) {
+        <ion-note color="danger" class="error-msg">Debe tener al menos 3 caracteres.</ion-note>
+      }
+
+      <ion-item class="form-item" fill="outline">
+        <ion-label position="floating">Correo Electrónico</ion-label>
+        <ion-input formControlName="from_email" type="email"></ion-input>
+      </ion-item>
+      @if (submitted && f['from_email'].errors?.['required']) {
+        <ion-note color="danger" class="error-msg">El correo es obligatorio.</ion-note>
+      }
+      @if (submitted && f['from_email'].errors?.['email']) {
+        <ion-note color="danger" class="error-msg">Ingresa un correo válido.</ion-note>
+      }
+
+      <ion-item class="form-item" fill="outline">
+        <ion-label position="floating">Mensaje</ion-label>
+        <ion-textarea formControlName="message" rows="4"></ion-textarea>
+      </ion-item>
+      @if (submitted && f['message'].errors?.['required']) {
+        <ion-note color="danger" class="error-msg">El mensaje es obligatorio.</ion-note>
+      }
+      @if (submitted && f['message'].errors?.['minlength']) {
+        <ion-note color="danger" class="error-msg">Debe tener al menos 10 caracteres.</ion-note>
+      }
+
+      <ion-button type="submit" expand="block" shape="round" class="submit-btn" [disabled]="isSubmitting">
+        @if (isSubmitting) {
+          <ion-spinner slot="start"></ion-spinner>
+        }
+        {{ isSubmitting ? 'Enviando...' : 'Enviar Mensaje' }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>
